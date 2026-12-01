@@ -134,6 +134,27 @@
   }
 }
 
+/* En celular la tapa se abre y casi desaparece para dejar la página visible */
+@keyframes openCoverMobile {
+  0% {
+    transform: rotateY(0deg) translateX(0);
+    opacity: 1;
+  }
+  35% {
+    transform: rotateY(-75deg) translateX(-6%) translateZ(28px);
+    opacity: 1;
+  }
+  70% {
+    transform: rotateY(-130deg) translateX(-18%) translateZ(12px);
+    opacity: 0.55;
+  }
+  100% {
+    transform: rotateY(-175deg) translateX(-42%) translateZ(0);
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 @keyframes revealPages {
   from {
     opacity: 0;
@@ -192,5 +213,12 @@
 
   .book.is-opening .book__cover {
     transform: rotateY(-160deg);
+  }
+
+  @media (max-width: 720px) {
+    .book.is-opening .book__cover {
+      opacity: 0;
+      visibility: hidden;
+    }
   }
 }
