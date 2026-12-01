@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Nuestra primera Navidad juntos — 31 días descubriendo que eres mi lugar favorito" />
+  <title>Nuestra primera Navidad juntos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+  <div class="glow-orbs" aria-hidden="true"></div>
+
+  <!-- PORTADA / LIBRO -->
+  <section class="cover" id="cover" aria-label="Portada">
+    <div class="book-stage">
+      <div class="book__glow" aria-hidden="true"></div>
+      <div class="book__shadow" aria-hidden="true"></div>
+
+      <div class="book" id="book">
+        <div class="book__spine" aria-hidden="true"></div>
+
+        <div class="book__cover" id="bookCover">
+          <div class="book__cover-front">
+            <div class="book__cover-inner">
+              <p class="cover__eyebrow">Diciembre · Nuestra historia</p>
+              <h1 class="cover__title">Nuestra primera<br />Navidad juntos</h1>
+              <p class="cover__subtitle">31 días descubriendo que eres mi lugar favorito</p>
+              <div class="cover__ornament" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <p class="cover__intro">
+                Un calendario hecho a mano para ti: fotografías de nuestros viajes,
+                poemas, mensajes y tres sorpresas. Ábrelo sin prisa… como quien lee
+                una carta que se escribió pensando solo en una persona.
+              </p>
+              <button type="button" class="btn btn--primary" id="startBtn">
+                Abrir nuestro libro
+              </button>
+            </div>
+          </div>
+          <div class="book__cover-back" aria-hidden="true">
+            <div class="book__cover-back-pattern"></div>
+          </div>
+        </div>
+
+        <div class="book__leaf" aria-hidden="true">
+          <div class="book__leaf-front"></div>
+          <div class="book__leaf-back"></div>
+        </div>
+
+        <div class="book__pages" aria-hidden="true">
+          <div class="book__page book__page--left">
+            <p class="book__page-kicker">Para ti</p>
+            <p class="book__page-text">
+              Este diciembre cabe en estas páginas:
+              cada día, un pedacito de nosotros.
+            </p>
+          </div>
+          <div class="book__page book__page--right">
+            <p class="book__page-kicker">Capítulo I</p>
+            <p class="book__page-text">
+              Nuestra primera Navidad juntos.
+              Que empiece la historia…
+            </p>
+            <p class="book__page-sign">Con cariño</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALENDARIO -->
+  <main class="app is-hidden" id="app" hidden aria-label="Calendario de adviento">
+    <header class="app__header">
+      <div class="app__header-text">
+        <p class="app__kicker">Primera Navidad</p>
+        <h2 class="app__heading">Nuestro diciembre</h2>
+      </div>
+      <div class="app__actions">
+        <button type="button" class="btn btn--ghost" id="musicBtn" aria-pressed="false" title="Música">
+          <span class="music-icon" aria-hidden="true">♪</span>
+          <span class="music-label">Música</span>
+        </button>
+      </div>
+    </header>
+
+    <p class="app__hint">Cada día se abre a las 2:20 p. m. Los demás quedan en candado hasta su momento.</p>
+
+    <div class="calendar" id="calendar" aria-label="Días del calendario"></div>
+
+    <footer class="app__footer">
+      <p>Hecho con cariño · Para nuestra primera Navidad</p>
+    </footer>
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__backdrop" data-close="true"></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal__close" data-close="true" aria-label="Cerrar">×</button>
+      <div class="modal__body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Reproductor de audio sencillo -->
+  <div class="audio-player" id="audioPlayer" hidden>
+    <button type="button" class="audio-player__toggle" id="audioToggle" aria-label="Pausar música">❚❚</button>
+    <div class="audio-player__meta">
+      <p class="audio-player__title">Accidentally In Love</p>
+      <p class="audio-player__artist">Counting Crows · Shrek 2</p>
+      <div class="audio-player__bar">
+        <div class="audio-player__progress" id="audioProgress"></div>
+      </div>
+    </div>
+    <audio id="bgAudio" src="assets/audio/accidentally-in-love.mp3" loop preload="auto"></audio>
+  </div>
+
+  <script src="js/content.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
