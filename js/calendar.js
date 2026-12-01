@@ -1,12 +1,12 @@
 /**
  * Lógica del calendario: render, modal, regalos, bloqueo por fecha
- * Cada día se desbloquea a las 14:20 (2:20 p. m.) de ese día de diciembre.
+ * Cada día se desbloquea a las 19:00 (7:00 p. m.) de ese día de diciembre.
  */
 
 const Calendar = (() => {
   const openedKey = "adviento-opened-days";
-  const UNLOCK_HOUR = 14;
-  const UNLOCK_MINUTE = 20;
+  const UNLOCK_HOUR = 19;
+  const UNLOCK_MINUTE = 0;
 
   function getOpenedDays() {
     try {
@@ -41,14 +41,14 @@ const Calendar = (() => {
     const unlockDay = new Date(unlock.getFullYear(), unlock.getMonth(), unlock.getDate());
 
     if (today.getTime() === unlockDay.getTime()) {
-      return `Este día se abre hoy a las 2:20 p. m.`;
+      return `Este día se abre hoy a las 7:00 p. m.`;
     }
 
     const label = unlock.toLocaleDateString("es-CO", {
       day: "numeric",
       month: "long"
     });
-    return `Se desbloquea el ${label} a las 2:20 p. m.`;
+    return `Se desbloquea el ${label} a las 7:00 p. m.`;
   }
 
   function render(container) {

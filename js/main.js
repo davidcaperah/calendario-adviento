@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
   createSnowflakes();
   Calendar.render(calendar);
 
-  // Revisa desbloqueos (por si llega la hora 2:20 sin recargar)
+  // Revisa desbloqueos (por si llega la hora 7:00 p. m. sin recargar)
   window.setInterval(() => Calendar.render(calendar), 30000);
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) Calendar.render(calendar);
